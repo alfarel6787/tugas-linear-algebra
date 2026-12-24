@@ -14,7 +14,7 @@ st.set_page_config(page_title="Linear Algebra Final Project", page_icon="📐", 
 TEMA = {"🍬 Bubblegum": ("#f9a8d4", "#c4b5fd", "#a5f3fc"),
         "🍵 Matcha": ("#bbf7d0", "#d9f99d", "#99f6e4"),
         "🍑 Peach": ("#fecdd3", "#fed7aa", "#fef08a")}
-x, y, z = TEMA[st.sidebar.selectbox("🎨 Pilih vibe", list(TEMA))]
+x, y, z = TEMA[st.sidebar.selectbox("🎨 Pick a vibe", list(TEMA))]
 # warna transparan (akhiran 55/66) supaya teks tetap terbaca di tema terang maupun gelap
 st.markdown(f"""<style>
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
@@ -66,7 +66,7 @@ def panah(daftar, dim):
 
 
 def input_vektor(nama, awal, dim, kolom):
-    kolom.write(f"**Vektor {nama}**")
+    kolom.write(f"**Vector {nama}**")
     for i, s in enumerate("xyz"[:dim]):
         st.session_state.setdefault(f"{nama}{s}", float(awal[i]))
     return np.array([kolom.number_input(f"{nama}{s}", key=f"{nama}{s}")
@@ -80,18 +80,18 @@ def acak():
 
 def halaman_vektor():
     st.title("✨ Vector Operations and Visualization")
-    op = st.selectbox("Operasi", [
+    op = st.selectbox("Operation", [
         "Vector addition", "Vector subtraction", "Scalar multiplication", "Dot product",
         "Cross product", "Vector magnitude", "Angle between two vectors", "Vector projection"])
     if op == "Cross product":
         dim = 3
-        st.info("Cross product hanya untuk vektor 3D.")
+        st.info("The cross product is only defined for 3D vectors.")
     else:
-        dim = 2 if st.radio("Dimensi", ["2D", "3D"], horizontal=True) == "2D" else 3
+        dim = 2 if st.radio("Dimension", ["2D", "3D"], horizontal=True) == "2D" else 3
 
     t1, t2 = st.columns(2)
-    t1.button("🎲 Acak vektor", on_click=acak)
-    if t2.button("🎉 Rayakan"):
+    t1.button("🎲 Random vectors", on_click=acak)
+    if t2.button("🎉 Celebrate"):
         st.balloons()
 
     c1, c2 = st.columns(2)
@@ -99,7 +99,7 @@ def halaman_vektor():
     gambar = [("a", a, "#2563eb")]
 
     if op == "Scalar multiplication":
-        k = c2.number_input("Skalar k", value=2.0)
+        k = c2.number_input("Scalar k", value=2.0)
         st.success(f"k·a = {np.round(k * a, 4).tolist()}")
         gambar.append(("k·a", k * a, "#f43f5e"))
     elif op == "Vector magnitude":
@@ -118,21 +118,21 @@ def halaman_vektor():
             st.success(f"a · b = {dot:.4f}")
         elif op == "Cross product":
             c = np.cross(a, b)
-            st.success(f"a × b = {c.tolist()}  |  luas jajar genjang = {np.linalg.norm(c):.4f}")
+            st.success(f"a × b = {c.tolist()}  |  parallelogram area = {np.linalg.norm(c):.4f}")
             gambar.append(("a × b", c, "#f43f5e"))
         elif op == "Angle between two vectors":
             if na == 0 or nb == 0:
-                st.error("Sudut tidak terdefinisi untuk vektor nol.")
+                st.error("The angle is undefined for a zero vector.")
             else:
                 sudut = np.degrees(np.arccos(np.clip(dot / (na * nb), -1, 1)))
-                st.success(f"Sudut = {sudut:.2f}°")
+                st.success(f"Angle = {sudut:.2f}°")
         else:
             if nb == 0:
-                st.error("Tidak bisa proyeksi ke vektor nol.")
+                st.error("Cannot project onto a zero vector.")
             else:
                 p = dot / nb**2 * b
-                st.success(f"Proyeksi a ke b = {np.round(p, 4).tolist()}")
-                gambar.append(("proyeksi", p, "#f43f5e"))
+                st.success(f"Projection of a onto b = {np.round(p, 4).tolist()}")
+                gambar.append(("projection", p, "#f43f5e"))
     panah(gambar, dim)
 
 
@@ -164,31 +164,31 @@ def transformasi(img, M, perbesar):
 
 def halaman_transformasi():
     st.title("🪄 Geometric Transformations")
-    file = st.file_uploader("Upload gambar", type=["png", "jpg", "jpeg"])
+    file = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg"])
     if file:
         img = ImageOps.exif_transpose(Image.open(file)).convert("RGBA")
         img.thumbnail((600, 600))
     else:
         img = contoh_gambar()
-        st.caption("Belum ada upload, pakai gambar contoh.")
+        st.caption("No upload yet, using a sample image.")
 
-    jenis = st.selectbox("Transformasi",
+    jenis = st.selectbox("Transformation",
                          ["Rotation", "Scaling", "Reflection", "Shearing", "Translation"])
     M = np.eye(3)
     if jenis == "Rotation":
-        deg = st.slider("Sudut (derajat, berlawanan jarum jam)", -180, 180, 30)
+        deg = st.slider("Angle (degrees, counter-clockwise)", -180, 180, 30)
         t = np.radians(deg)
         M[:2, :2] = [[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]]
         param = f"θ = {deg}°"
     elif jenis == "Scaling":
-        sx = st.slider("Skala x", 0.1, 3.0, 1.5)
-        sy = st.slider("Skala y", 0.1, 3.0, 1.0)
+        sx = st.slider("Scale x", 0.1, 3.0, 1.5)
+        sy = st.slider("Scale y", 0.1, 3.0, 1.0)
         M[0, 0], M[1, 1] = sx, sy
         param = f"sx = {sx:.2f}, sy = {sy:.2f}"
     elif jenis == "Reflection":
-        sumbu = st.radio("Cermin terhadap", ["Sumbu x", "Sumbu y", "Garis y = x", "Titik asal"])
-        M[:2, :2] = {"Sumbu x": [[1, 0], [0, -1]], "Sumbu y": [[-1, 0], [0, 1]],
-                     "Garis y = x": [[0, 1], [1, 0]], "Titik asal": [[-1, 0], [0, -1]]}[sumbu]
+        sumbu = st.radio("Reflect across", ["x-axis", "y-axis", "Line y = x", "Origin"])
+        M[:2, :2] = {"x-axis": [[1, 0], [0, -1]], "y-axis": [[-1, 0], [0, 1]],
+                     "Line y = x": [[0, 1], [1, 0]], "Origin": [[-1, 0], [0, -1]]}[sumbu]
         param = sumbu
     elif jenis == "Shearing":
         kx = st.slider("Shear x", -0.9, 0.9, 0.3)
@@ -196,12 +196,12 @@ def halaman_transformasi():
         M[0, 1], M[1, 0] = kx, ky
         param = f"kx = {kx:.2f}, ky = {ky:.2f}"
     else:
-        tx = st.slider("Geser x (piksel, + ke kanan)", -300, 300, 80)
-        ty = st.slider("Geser y (piksel, + ke atas)", -300, 300, 40)
+        tx = st.slider("Shift x (pixels, + is right)", -300, 300, 80)
+        ty = st.slider("Shift y (pixels, + is up)", -300, 300, 40)
         M[0, 2], M[1, 2] = tx, ty
         param = f"tx = {tx}, ty = {ty}"
 
-    st.write(f"**Parameter:** {param}")
+    st.write(f"**Parameters:** {param}")
     baris = r"\\".join(" & ".join(f"{x:.3f}" for x in r) for r in np.round(M, 3) + 0.0)
     def mat(A):
         isi = r"\\".join(" & ".join(f"{x:.3f}" for x in r) for r in np.round(A, 3) + 0.0)
@@ -213,26 +213,26 @@ def halaman_transformasi():
         "Reflection": "F=" + mat(M[:2, :2]),
         "Shearing": r"H=\begin{bmatrix}1&k_x\\k_y&1\end{bmatrix}",
         "Translation": r"T=\begin{bmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{bmatrix}"}
-    st.subheader("🧮 Matriks transformasi")
-    st.write("Rumus umum:")
+    st.subheader("🧮 Transformation matrix")
+    st.write("General formula:")
     st.latex(rumus[jenis])
-    st.write("Bentuk homogen, titik (x, y) diukur dari tengah gambar:")
+    st.write("Homogeneous form, with (x, y) measured from the image centre:")
     st.latex(r"\begin{bmatrix}x'\\y'\\1\end{bmatrix}=" + mat(M) +
              r"\begin{bmatrix}x\\y\\1\end{bmatrix}")
-    st.write("Bagian linear 2×2:")
+    st.write("2×2 linear part:")
     st.latex(mat(M[:2, :2]))
-    st.info(f"det = {np.linalg.det(M[:2, :2]) + 0.0:.3f}. Nilai |det| = faktor perubahan luas, "
-            "tanda negatif = orientasi gambar terbalik.")
-    perbesar = jenis != "Translation" and st.checkbox("Perbesar kanvas supaya hasil tidak terpotong", True)
+    st.info(f"det = {np.linalg.det(M[:2, :2]) + 0.0:.3f}. |det| is the area scale factor; "
+            "a negative sign means the image orientation is flipped.")
+    perbesar = jenis != "Translation" and st.checkbox("Enlarge canvas so the result is not cropped", True)
 
     hasil = transformasi(img, M, perbesar=perbesar)
     c1, c2 = st.columns(2)
-    c1.subheader("Gambar asli")
+    c1.subheader("Original image")
     c1.image(img)
-    c2.subheader("Hasil transformasi")
+    c2.subheader("Transformed image")
     layar = c2.empty()
     layar.image(hasil)
-    if c2.button("▶ Putar animasi"):
+    if c2.button("▶ Play animation"):
         for t in np.linspace(0, 1, 25):
             Mt = np.eye(3) + t * (M - np.eye(3))
             if jenis == "Rotation":  # putar sudutnya supaya gambar tidak menciut
@@ -291,7 +291,7 @@ def buka(nama_menu):
 
 
 def halaman_home():
-    grup = f" · Kelompok {KELOMPOK}" if KELOMPOK else ""
+    grup = f" · Group {KELOMPOK}" if KELOMPOK else ""
     logo, gedung = data_uri("poto1", 300), data_uri("poto2", 1400)
     latar = (f'style="background-image:linear-gradient(100deg,#2e1065ee,#be185d99),url({gedung});'
              f'background-size:cover;background-position:center"') if gedung else ""
@@ -299,21 +299,21 @@ def halaman_home():
                 if logo else "")
     st.markdown(KARTU + f'<div class="hero" {latar}>{img_logo}'
                 f'<div>🎓 President University · Industrial Engineering · Final Project{grup}</div>'
-                '<div><b>Linear Algebra Playground</b>Main-main sama vektor dan matriks ✨</div></div>',
+                '<div><b>Linear Algebra Playground</b>Play around with vectors and matrices ✨</div></div>',
                 unsafe_allow_html=True)
-    fitur = [("🎛️", "Interaktif", "Geser slider, isi angka"), ("📈", "Grafik 2D & 3D", "Bisa diputar dan di-zoom"),
-             ("🧮", "Ada hasilnya", "Dihitung langsung"), ("🖼️", "Matriks gambar", "Ubah fotomu sendiri")]
+    fitur = [("🎛️", "Interactive", "Drag sliders, type values"), ("📈", "2D & 3D plots", "Rotate and zoom them"),
+             ("🧮", "Instant results", "Calculated live"), ("🖼️", "Image matrices", "Transform your own photo")]
     st.markdown('<div class="grid">' + "".join(
         f'<div class="kartu"><i>{e}</i><b>{j}</b><br>{d}</div>' for e, j, d in fitur) + "</div>",
         unsafe_allow_html=True)
-    st.subheader("👥 Tim Kami")
+    st.subheader("👥 Our Team")
     st.markdown('<div class="grid">' + "".join(
         f'<div class="kartu">{foto_bulat(f)}<br><b>{n}</b><br>{i}</div>' for n, i, f in TIM) + "</div>",
         unsafe_allow_html=True)
-    st.subheader("🚀 Mulai eksplor")
+    st.subheader("🚀 Start exploring")
     c1, c2 = st.columns(2)
-    c1.button("📐 Buka menu vektor →", on_click=buka, args=("Vector Operations",))
-    c2.button("🪄 Buka menu transformasi →", on_click=buka, args=("Geometric Transformations",))
+    c1.button("📐 Open vector menu →", on_click=buka, args=("Vector Operations",))
+    c2.button("🪄 Open transformation menu →", on_click=buka, args=("Geometric Transformations",))
 
 
 IKON = {"Home": "🏠  Home", "Vector Operations": "📐  Vector Operations",
@@ -345,5 +345,5 @@ else:
     halaman_home()
 
 st.markdown("---")
-st.caption("LinAlg Playground · President University · Industrial Engineering · Kelompok 1  \n"
-           "Dibuat dengan Python, Streamlit, NumPy, Plotly, dan Pillow")
+st.caption("LinAlg Playground · President University · Industrial Engineering · Group 1  \n"
+           "Built with Python, Streamlit, NumPy, Plotly, and Pillow")
