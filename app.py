@@ -203,10 +203,29 @@ def halaman_transformasi():
 
     st.write(f"**Parameter:** {param}")
     baris = r"\\".join(" & ".join(f"{x:.3f}" for x in r) for r in np.round(M, 3) + 0.0)
-    st.write("**Matriks transformasi (koordinat homogen):**")
-    st.latex(r"\begin{bmatrix}" + baris + r"\end{bmatrix}")
+    def mat(A):
+        isi = r"\\".join(" & ".join(f"{x:.3f}" for x in r) for r in np.round(A, 3) + 0.0)
+        return r"\begin{bmatrix}" + isi + r"\end{bmatrix}"
 
-    hasil = transformasi(img, M, perbesar=jenis != "Translation")
+    rumus = {
+        "Rotation": r"R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}",
+        "Scaling": r"S=\begin{bmatrix}s_x&0\\0&s_y\end{bmatrix}",
+        "Reflection": "F=" + mat(M[:2, :2]),
+        "Shearing": r"H=\begin{bmatrix}1&k_x\\k_y&1\end{bmatrix}",
+        "Translation": r"T=\begin{bmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{bmatrix}"}
+    st.subheader("🧮 Matriks transformasi")
+    st.write("Rumus umum:")
+    st.latex(rumus[jenis])
+    st.write("Bentuk homogen, titik (x, y) diukur dari tengah gambar:")
+    st.latex(r"\begin{bmatrix}x'\\y'\\1\end{bmatrix}=" + mat(M) +
+             r"\begin{bmatrix}x\\y\\1\end{bmatrix}")
+    st.write("Bagian linear 2×2:")
+    st.latex(mat(M[:2, :2]))
+    st.info(f"det = {np.linalg.det(M[:2, :2]) + 0.0:.3f}. Nilai |det| = faktor perubahan luas, "
+            "tanda negatif = orientasi gambar terbalik.")
+    perbesar = jenis != "Translation" and st.checkbox("Perbesar kanvas supaya hasil tidak terpotong", True)
+
+    hasil = transformasi(img, M, perbesar=perbesar)
     c1, c2 = st.columns(2)
     c1.subheader("Gambar asli")
     c1.image(img)
@@ -220,7 +239,7 @@ def halaman_transformasi():
                 r = np.radians(deg * t)
                 Mt[:2, :2] = [[np.cos(r), -np.sin(r)], [np.sin(r), np.cos(r)]]
             if abs(np.linalg.det(Mt)) > 0.05:  # matriks singular tidak bisa digambar
-                layar.image(transformasi(img, Mt, perbesar=jenis != "Translation"))
+                layar.image(transformasi(img, Mt, perbesar=perbesar))
                 time.sleep(0.06)
 
 
@@ -324,3 +343,7 @@ elif menu == "Geometric Transformations":
     halaman_transformasi()
 else:
     halaman_home()
+
+st.markdown("---")
+st.caption("LinAlg Playground · President University · Industrial Engineering · Kelompok 1  \n"
+           "Dibuat dengan Python, Streamlit, NumPy, Plotly, dan Pillow")
