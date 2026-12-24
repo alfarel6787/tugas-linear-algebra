@@ -297,8 +297,27 @@ def halaman_home():
     c2.button("🪄 Buka menu transformasi →", on_click=buka, args=("Geometric Transformations",))
 
 
-menu = st.radio("Menu", ["Home", "Vector Operations", "Geometric Transformations"],
-                key="menu", horizontal=True, label_visibility="collapsed")
+IKON = {"Home": "🏠  Home", "Vector Operations": "📐  Vector Operations",
+        "Geometric Transformations": "🪄  Transformations"}
+st.markdown("""<style>
+[data-testid="stSidebar"] [role="radiogroup"] {gap:.7rem; width:100%}
+[data-testid="stSidebar"] [role="radiogroup"] label {width:100%; padding:.85rem 1rem; border-radius:18px;
+    background:#ffffff66; border:2px solid #c4b5fd; transition:all .25s; cursor:pointer}
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {display:none}
+[data-testid="stSidebar"] [role="radiogroup"] label p {font-weight:700; font-size:1.05rem}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {transform:translateX(8px); box-shadow:0 6px 16px #8b5cf655}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background:linear-gradient(90deg,#8b5cf6,#ec4899); border-color:transparent; transform:translateX(8px)}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {color:white !important}
+</style>""", unsafe_allow_html=True)
+logo_samping = data_uri("poto1", 200)
+if logo_samping:
+    st.sidebar.markdown(f'<div style="text-align:center"><img src="{logo_samping}" '
+                        'style="width:90px;background:white;border-radius:18px;padding:8px"></div>',
+                        unsafe_allow_html=True)
+st.sidebar.markdown("### ✨ LinAlg Playground")
+menu = st.sidebar.radio("Menu", list(IKON), format_func=IKON.get, key="menu",
+                        label_visibility="collapsed")
 if menu == "Vector Operations":
     halaman_vektor()
 elif menu == "Geometric Transformations":
