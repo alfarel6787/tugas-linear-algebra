@@ -1,3 +1,5 @@
+import base64
+import io
 import time
 
 import numpy as np
@@ -226,22 +228,61 @@ TIM = [  # (nama, NIM, file foto), tambah anggota lain di bawah
 ]
 
 
-def halaman_tim():
-    st.title("💖 Team Members")
-    for kolom, (nama, nim, foto) in zip(st.columns(len(TIM)), TIM):
-        try:
-            kolom.image(ImageOps.exif_transpose(Image.open(foto)))
-        except FileNotFoundError:
-            kolom.warning(f"{foto} belum ada")
-        kolom.subheader(nama)
-        kolom.write(nim)
+KELOMPOK = "1"
+
+KARTU = """<style>
+.hero {background:linear-gradient(120deg,#4c1d95,#be185d,#f59e0b); border-radius:36px 36px 90px 36px;
+    padding:2.8rem 2rem; margin:1rem 0; box-shadow:0 14px 30px #be185d44}
+.hero div {color:white; font-size:1.1rem} .hero b {font-size:2.6rem; display:block}
+.grid {display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0}
+.kartu {flex:1; min-width:150px; text-align:center; padding:1.2rem; border-radius:34px 10px;
+    background:linear-gradient(160deg,#fdf2f8,#eef2ff); border:1px solid #c4b5fd; transition:transform .25s}
+.kartu:hover {transform:translateY(-8px)}
+.kartu, .kartu b {color:#3b2f5c}
+.kartu i {font-size:2rem; font-style:normal; display:block}
+.kartu img {width:120px; height:120px; border-radius:50%; border:4px solid #8b5cf6}
+</style>"""
 
 
-menu = st.sidebar.radio("Menu", ["Vector Operations", "Geometric Transformations",
-                                 "Team Members"])
+def foto_bulat(path):
+    try:
+        img = ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), (240, 240))
+    except FileNotFoundError:
+        return "<i>🧑‍🎓</i>"
+    buf = io.BytesIO()
+    img.save(buf, "JPEG")
+    return f'<img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}">'
+
+
+def buka(nama_menu):
+    st.session_state.menu = nama_menu
+
+
+def halaman_home():
+    grup = f" · Kelompok {KELOMPOK}" if KELOMPOK else ""
+    st.markdown(KARTU + f'<div class="hero"><div>🎓 President University · Industrial Engineering · Final Project{grup}</div>'
+                '<div><b>Linear Algebra Playground</b>Main-main sama vektor dan matriks ✨</div></div>',
+                unsafe_allow_html=True)
+    fitur = [("🎛️", "Interaktif", "Geser slider, isi angka"), ("📈", "Grafik 2D & 3D", "Bisa diputar dan di-zoom"),
+             ("🧮", "Ada hasilnya", "Dihitung langsung"), ("🖼️", "Matriks gambar", "Ubah fotomu sendiri")]
+    st.markdown('<div class="grid">' + "".join(
+        f'<div class="kartu"><i>{e}</i><b>{j}</b><br>{d}</div>' for e, j, d in fitur) + "</div>",
+        unsafe_allow_html=True)
+    st.subheader("👥 Tim Kami")
+    st.markdown('<div class="grid">' + "".join(
+        f'<div class="kartu">{foto_bulat(f)}<br><b>{n}</b><br>{i}</div>' for n, i, f in TIM) + "</div>",
+        unsafe_allow_html=True)
+    st.subheader("🚀 Mulai eksplor")
+    c1, c2 = st.columns(2)
+    c1.button("📐 Buka menu vektor →", on_click=buka, args=("Vector Operations",))
+    c2.button("🪄 Buka menu transformasi →", on_click=buka, args=("Geometric Transformations",))
+
+
+menu = st.radio("Menu", ["Home", "Vector Operations", "Geometric Transformations"],
+                key="menu", horizontal=True, label_visibility="collapsed")
 if menu == "Vector Operations":
     halaman_vektor()
 elif menu == "Geometric Transformations":
     halaman_transformasi()
 else:
-    halaman_tim()
+    halaman_home()
