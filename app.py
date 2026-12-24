@@ -1,6 +1,7 @@
 import base64
 import io
 import time
+from pathlib import Path
 
 import numpy as np
 import plotly.graph_objects as go
@@ -254,13 +255,31 @@ def foto_bulat(path):
     return f'<img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}">'
 
 
+def data_uri(nama, lebar):
+    """Cari file bernama nama.(jpg/jpeg/png/webp), huruf besar/kecil bebas."""
+    for f in Path(__file__).parent.iterdir():
+        if f.stem.lower() == nama and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+            img = ImageOps.exif_transpose(Image.open(f)).convert("RGBA")
+            img.thumbnail((lebar, lebar))
+            buf = io.BytesIO()
+            img.save(buf, "WEBP")
+            return f"data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"
+    return ""
+
+
 def buka(nama_menu):
     st.session_state.menu = nama_menu
 
 
 def halaman_home():
     grup = f" · Kelompok {KELOMPOK}" if KELOMPOK else ""
-    st.markdown(KARTU + f'<div class="hero"><div>🎓 President University · Industrial Engineering · Final Project{grup}</div>'
+    logo, gedung = data_uri("poto1", 300), data_uri("poto2", 1400)
+    latar = (f'style="background-image:linear-gradient(100deg,#2e1065ee,#be185d99),url({gedung});'
+             f'background-size:cover;background-position:center"') if gedung else ""
+    img_logo = (f'<img src="{logo}" style="width:130px;background:white;border-radius:22px;padding:10px">'
+                if logo else "")
+    st.markdown(KARTU + f'<div class="hero" {latar}>{img_logo}'
+                f'<div>🎓 President University · Industrial Engineering · Final Project{grup}</div>'
                 '<div><b>Linear Algebra Playground</b>Main-main sama vektor dan matriks ✨</div></div>',
                 unsafe_allow_html=True)
     fitur = [("🎛️", "Interaktif", "Geser slider, isi angka"), ("📈", "Grafik 2D & 3D", "Bisa diputar dan di-zoom"),
