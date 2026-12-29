@@ -11,9 +11,9 @@ from PIL import Image, ImageDraw, ImageOps
 st.set_page_config(page_title="Linear Algebra Final Project", page_icon="📐", layout="wide")
 
 
-TEMA = {"🍬 Bubblegum": ("#f9a8d4", "#c4b5fd", "#a5f3fc"),
-        "🍵 Matcha": ("#bbf7d0", "#d9f99d", "#99f6e4"),
-        "🍑 Peach": ("#fecdd3", "#fed7aa", "#fef08a")}
+TEMA = {"🌊 Ocean": ("#60a5fa", "#22d3ee", "#94a3b8"),
+        "🌌 Midnight": ("#64748b", "#3b82f6", "#1e40af"),
+        "🌲 Forest": ("#34d399", "#14b8a6", "#64748b")}
 x, y, z = TEMA[st.sidebar.selectbox("🎨 Pick a vibe", list(TEMA))]
 # warna transparan (akhiran 55/66) supaya teks tetap terbaca di tema terang maupun gelap
 st.markdown(f"""<style>
@@ -26,18 +26,37 @@ st.markdown(f"""<style>
 [data-testid="stHeader"] {{background:transparent}}
 [data-testid="stSidebar"] {{background-image:linear-gradient(180deg,{x}66,{y}66)}}
 .block-container {{animation:muncul .7s ease}}
-h1 {{background:linear-gradient(90deg,{x},{y},{z}); color:#3b2f5c !important; border-radius:999px;
+h1 {{background:linear-gradient(90deg,{x},{y},{z}); color:#0f172a !important; border-radius:999px;
     text-align:center; box-shadow:0 8px 22px {y}88}}
 [data-testid="stAlert"] {{background:{y}66; border:2px dashed {x}; border-radius:20px}}
 [data-testid="stNumberInput"], [data-testid="stSlider"], [data-testid="stFileUploader"]
     {{background:{z}33; border-radius:20px; padding:.6rem; transition:transform .2s}}
 [data-testid="stNumberInput"]:hover, [data-testid="stSlider"]:hover {{transform:translateY(-3px)}}
-.stButton button {{background:linear-gradient(90deg,{x},{y}); color:#3b2f5c; border:0;
+.stButton button {{background:linear-gradient(90deg,{x},{y}); color:#0f172a; border:0;
     border-radius:999px; transition:transform .2s}}
-.stButton button:hover {{transform:scale(1.08) rotate(-2deg); color:#3b2f5c}}
+.stButton button:hover {{transform:scale(1.08) rotate(-2deg); color:#0f172a}}
 [data-testid="stImage"] img {{border-radius:24px; transition:transform .3s}}
 [data-testid="stImage"] img:hover {{transform:scale(1.04) rotate(1deg)}}
 </style>""", unsafe_allow_html=True)
+# background: cahaya warna + grid + simbol matematika melayang
+simbol = "".join(
+    f'<span style="left:{kiri}%;font-size:{ukuran}px;animation-duration:{detik}s;animation-delay:-{i * 3}s">{t}</span>'
+    for i, (t, kiri, ukuran, detik) in enumerate([
+        ("∑", 6, 60, 22), ("π", 18, 44, 28), ("→", 30, 56, 19), ("[ ]", 43, 50, 31), ("θ", 55, 64, 24),
+        ("λ", 67, 48, 20), ("×", 78, 70, 27), ("√", 89, 52, 23), ("Δ", 95, 40, 30)]))
+st.markdown(f"""<style>
+.stApp {{background-image:
+    radial-gradient(circle at 10% 15%, {x}66, transparent 35%),
+    radial-gradient(circle at 90% 30%, {y}55, transparent 38%),
+    radial-gradient(circle at 45% 95%, {z}66, transparent 42%),
+    linear-gradient({y}22 1px, transparent 1px),
+    linear-gradient(90deg, {y}22 1px, transparent 1px);
+    background-size:100% 100%,100% 100%,100% 100%,36px 36px,36px 36px; animation:none}}
+.melayang {{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0}}
+.melayang span {{position:absolute; bottom:-90px; color:{y}; opacity:.28; font-weight:700;
+    animation:naik linear infinite}}
+@keyframes naik {{to {{transform:translateY(-115vh) rotate(360deg)}}}}
+</style><div class="melayang">{simbol}</div>""", unsafe_allow_html=True)
 
 
 def panah(daftar, dim):
@@ -251,16 +270,16 @@ TIM = [  # (nama, NIM, file foto), tambah anggota lain di bawah
 KELOMPOK = "1"
 
 KARTU = """<style>
-.hero {background:linear-gradient(120deg,#4c1d95,#be185d,#f59e0b); border-radius:36px 36px 90px 36px;
-    padding:2.8rem 2rem; margin:1rem 0; box-shadow:0 14px 30px #be185d44}
+.hero {background:linear-gradient(120deg,#0f172a,#1e3a8a,#0891b2); border-radius:36px 36px 90px 36px;
+    padding:2.8rem 2rem; margin:1rem 0; box-shadow:0 14px 30px #1e3a8a44}
 .hero div {color:white; font-size:1.1rem} .hero b {font-size:2.6rem; display:block}
 .grid {display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0}
 .kartu {flex:1; min-width:150px; text-align:center; padding:1.2rem; border-radius:34px 10px;
-    background:linear-gradient(160deg,#fdf2f8,#eef2ff); border:1px solid #c4b5fd; transition:transform .25s}
+    background:linear-gradient(160deg,#e0f2fe,#e2e8f0); border:1px solid #93c5fd; transition:transform .25s}
 .kartu:hover {transform:translateY(-8px)}
-.kartu, .kartu b {color:#3b2f5c}
+.kartu, .kartu b {color:#0f172a}
 .kartu i {font-size:2rem; font-style:normal; display:block}
-.kartu img {width:120px; height:120px; border-radius:50%; border:4px solid #8b5cf6}
+.kartu img {width:120px; height:120px; border-radius:50%; border:4px solid #2563eb}
 </style>"""
 
 
@@ -293,7 +312,7 @@ def buka(nama_menu):
 def halaman_home():
     grup = f" · Group {KELOMPOK}" if KELOMPOK else ""
     logo, gedung = data_uri("poto1", 300), data_uri("poto2", 1400)
-    latar = (f'style="background-image:linear-gradient(100deg,#2e1065ee,#be185d99),url({gedung});'
+    latar = (f'style="background-image:linear-gradient(100deg,#0f172aee,#1e3a8a99),url({gedung});'
              f'background-size:cover;background-position:center"') if gedung else ""
     img_logo = (f'<img src="{logo}" style="width:130px;background:white;border-radius:22px;padding:10px">'
                 if logo else "")
@@ -321,12 +340,12 @@ IKON = {"Home": "🏠  Home", "Vector Operations": "📐  Vector Operations",
 st.markdown("""<style>
 [data-testid="stSidebar"] [role="radiogroup"] {gap:.7rem; width:100%}
 [data-testid="stSidebar"] [role="radiogroup"] label {width:100%; padding:.85rem 1rem; border-radius:18px;
-    background:#ffffff66; border:2px solid #c4b5fd; transition:all .25s; cursor:pointer}
+    background:#ffffff66; border:2px solid #93c5fd; transition:all .25s; cursor:pointer}
 [data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {display:none}
 [data-testid="stSidebar"] [role="radiogroup"] label p {font-weight:700; font-size:1.05rem}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {transform:translateX(8px); box-shadow:0 6px 16px #8b5cf655}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {transform:translateX(8px); box-shadow:0 6px 16px #2563eb55}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-    background:linear-gradient(90deg,#8b5cf6,#ec4899); border-color:transparent; transform:translateX(8px)}
+    background:linear-gradient(90deg,#2563eb,#0891b2); border-color:transparent; transform:translateX(8px)}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {color:white !important}
 </style>""", unsafe_allow_html=True)
 logo_samping = data_uri("poto1", 200)
