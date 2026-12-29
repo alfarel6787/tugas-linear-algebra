@@ -330,12 +330,12 @@ def halaman_home():
         f'<div class="kartu"><i>{e}</i><b>{j}</b><br>{d}</div>' for e, j, d in fitur) + "</div>",
         unsafe_allow_html=True)
     st.subheader("👥 Our Team")
-    foto = data_uri("tim", 1400)  # satu foto bareng, nama file: tim
+    foto = data_uri("poto4", 1400)  # foto bareng: poto4
     if foto:
-        st.markdown(f'<img src="{foto}" style="width:100%;border-radius:28px;border:4px solid #2563eb">',
+        st.markdown(f'<img src="{foto}" style="display:block;margin:auto;width:100%;max-width:760px;aspect-ratio:4/3;object-fit:cover;object-position:50% 58%;border-radius:28px;border:4px solid #2563eb">',
                     unsafe_allow_html=True)
     else:
-        st.info("Group photo coming soon (tim.jpg)")
+        st.info("Group photo coming soon (poto4)")
     st.markdown('<div class="grid">' + "".join(
         f'<div class="kartu"><b>{n}</b><br>{i}</div>' for n, i, _ in TIM) + "</div>",
         unsafe_allow_html=True)
