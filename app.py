@@ -373,6 +373,13 @@ logo_klub = data_uri(FILE_LOGO.get(vibe, ""), 200)
 if logo_klub:
     st.sidebar.markdown(f'<div style="text-align:center"><img src="{logo_klub}" style="width:110px"></div>',
                         unsafe_allow_html=True)
+# klasemen MU (poto3) nongol di atas halaman saat tema MU dipilih
+klasemen = data_uri("poto3", 1000) if vibe == "🔴 Manchester United" else ""
+if klasemen:
+    st.markdown(f"""<div style="text-align:center;margin-bottom:1rem">
+<h3>😭 MU check: 17th place, 14 points from 17 games</h3>
+<img src="{klasemen}" style="width:100%;border-radius:20px;border:5px solid #dc2626">
+<p>Even our vectors have a better direction. 📉</p></div>""", unsafe_allow_html=True)
 if menu == "Vector Operations":
     halaman_vektor()
 elif menu == "Geometric Transformations":
@@ -392,15 +399,6 @@ h1 {{background:linear-gradient(90deg,{x},{y}) !important; color:white !importan
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{
     background:linear-gradient(90deg,{x},{y})}}
 [data-testid="stAlert"] {{border-color:{z}}}
-</style>""", unsafe_allow_html=True)
-
-# poto3 jadi background khusus tema MU
-latar_mu = data_uri("poto3", 1600) if vibe == "🔴 Manchester United" else ""
-if latar_mu:
-    st.markdown(f"""<style>
-.stApp {{background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),url({latar_mu}) !important;
-    background-size:cover !important; background-position:center !important;
-    background-attachment:fixed !important}}
 </style>""", unsafe_allow_html=True)
 
 st.markdown("---")
