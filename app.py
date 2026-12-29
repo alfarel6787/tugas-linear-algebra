@@ -15,7 +15,7 @@ TEMA = {"⚪ Real Madrid": ("#1d4ed8", "#1e3a8a", "#d4a72c"),
         "🔴 Manchester United": ("#dc2626", "#7f1d1d", "#f59e0b"),
         "🔵 Barcelona": ("#a50044", "#004d98", "#edbb00"),
         "🩵 Manchester City": ("#0284c7", "#075985", "#7dd3fc")}
-x, y, z = TEMA[st.sidebar.selectbox("⚽ Pick your club", list(TEMA))]
+x, y, z = TEMA[st.sidebar.selectbox("⚽ Pick your club", list(TEMA), key="vibe")]
 # warna transparan (akhiran 55/66) supaya teks tetap terbaca di tema terang maupun gelap
 st.markdown(f"""<style>
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
@@ -366,6 +366,13 @@ if logo_samping:
 st.sidebar.markdown("### ✨ LinAlg Playground")
 menu = st.sidebar.radio("Menu", list(IKON), format_func=IKON.get, key="menu",
                         label_visibility="collapsed")
+FILE_LOGO = {"⚪ Real Madrid": "madrid", "🔴 Manchester United": "poto3",
+             "🔵 Barcelona": "barca", "🩵 Manchester City": "city"}
+vibe = st.session_state.get("vibe")
+logo_klub = data_uri(FILE_LOGO.get(vibe, ""), 200)
+if logo_klub:
+    st.sidebar.markdown(f'<div style="text-align:center"><img src="{logo_klub}" style="width:110px"></div>',
+                        unsafe_allow_html=True)
 if menu == "Vector Operations":
     halaman_vektor()
 elif menu == "Geometric Transformations":
