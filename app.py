@@ -11,10 +11,11 @@ from PIL import Image, ImageDraw, ImageOps
 st.set_page_config(page_title="Linear Algebra Final Project", page_icon="📐", layout="wide")
 
 
-TEMA = {"🌊 Ocean": ("#60a5fa", "#22d3ee", "#94a3b8"),
-        "🌌 Midnight": ("#64748b", "#3b82f6", "#1e40af"),
-        "🌲 Forest": ("#34d399", "#14b8a6", "#64748b")}
-x, y, z = TEMA[st.sidebar.selectbox("🎨 Pick a vibe", list(TEMA))]
+TEMA = {"⚪ Real Madrid": ("#1d4ed8", "#1e3a8a", "#d4a72c"),
+        "🔴 Manchester United": ("#dc2626", "#7f1d1d", "#f59e0b"),
+        "🔵 Barcelona": ("#a50044", "#004d98", "#edbb00"),
+        "🩵 Manchester City": ("#0284c7", "#075985", "#7dd3fc")}
+x, y, z = TEMA[st.sidebar.selectbox("⚽ Pick your club", list(TEMA))]
 # warna transparan (akhiran 55/66) supaya teks tetap terbaca di tema terang maupun gelap
 st.markdown(f"""<style>
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
@@ -315,7 +316,7 @@ def buka(nama_menu):
 def halaman_home():
     grup = f" · Group {KELOMPOK}" if KELOMPOK else ""
     logo, gedung = data_uri("poto1", 300), data_uri("poto2", 1400)
-    latar = (f'style="background-image:linear-gradient(100deg,#0f172aee,#1e3a8a99),url({gedung});'
+    latar = (f'style="background-image:linear-gradient(100deg,{x}ee,{y}cc),url({gedung});'
              f'background-size:cover;background-position:center"') if gedung else ""
     img_logo = (f'<img src="{logo}" style="width:130px;background:white;border-radius:22px;padding:10px">'
                 if logo else "")
@@ -371,6 +372,20 @@ elif menu == "Geometric Transformations":
     halaman_transformasi()
 else:
     halaman_home()
+
+# warna klub menimpa semua elemen
+st.markdown(f"""<style>
+h1 {{background:linear-gradient(90deg,{x},{y}) !important; color:white !important;
+    border-bottom:6px solid {z}; box-shadow:0 8px 22px {x}66 !important}}
+.hero {{background:linear-gradient(120deg,{x},{y}); border-bottom:8px solid {z}; box-shadow:0 14px 30px {x}55}}
+.kartu {{border:2px solid {x}; background:linear-gradient(160deg,#ffffff,#f1f5f9)}}
+.stButton button {{background:linear-gradient(90deg,{x},{y}) !important; color:white !important}}
+.stButton button p {{color:white !important}}
+[data-testid="stSidebar"] [role="radiogroup"] label {{border-color:{x}}}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{
+    background:linear-gradient(90deg,{x},{y})}}
+[data-testid="stAlert"] {{border-color:{z}}}
+</style>""", unsafe_allow_html=True)
 
 st.markdown("---")
 st.caption("LinAlg Playground · President University · Industrial Engineering · Group 1  \n"
