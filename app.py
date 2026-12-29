@@ -366,7 +366,7 @@ if logo_samping:
 st.sidebar.markdown("### ✨ LinAlg Playground")
 menu = st.sidebar.radio("Menu", list(IKON), format_func=IKON.get, key="menu",
                         label_visibility="collapsed")
-FILE_LOGO = {"⚪ Real Madrid": "madrid", "🔴 Manchester United": "poto3",
+FILE_LOGO = {"⚪ Real Madrid": "madrid", "🔴 Manchester United": "mu",
              "🔵 Barcelona": "barca", "🩵 Manchester City": "city"}
 vibe = st.session_state.get("vibe")
 logo_klub = data_uri(FILE_LOGO.get(vibe, ""), 200)
@@ -392,6 +392,15 @@ h1 {{background:linear-gradient(90deg,{x},{y}) !important; color:white !importan
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{
     background:linear-gradient(90deg,{x},{y})}}
 [data-testid="stAlert"] {{border-color:{z}}}
+</style>""", unsafe_allow_html=True)
+
+# poto3 jadi background khusus tema MU
+latar_mu = data_uri("poto3", 1600) if vibe == "🔴 Manchester United" else ""
+if latar_mu:
+    st.markdown(f"""<style>
+.stApp {{background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),url({latar_mu}) !important;
+    background-size:cover !important; background-position:center !important;
+    background-attachment:fixed !important}}
 </style>""", unsafe_allow_html=True)
 
 st.markdown("---")
