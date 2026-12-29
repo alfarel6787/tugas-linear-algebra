@@ -304,7 +304,7 @@ def data_uri(nama, lebar):
             img = ImageOps.exif_transpose(Image.open(f)).convert("RGBA")
             img.thumbnail((lebar, lebar))
             buf = io.BytesIO()
-            img.save(buf, "WEBP")
+            img.save(buf, "WEBP", quality=95)
             return f"data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"
     return ""
 
@@ -330,9 +330,9 @@ def halaman_home():
         f'<div class="kartu"><i>{e}</i><b>{j}</b><br>{d}</div>' for e, j, d in fitur) + "</div>",
         unsafe_allow_html=True)
     st.subheader("👥 Our Team")
-    foto = data_uri("poto4", 1400)  # foto bareng: poto4
+    foto = data_uri("poto4", 2400)  # foto bareng: poto4
     if foto:
-        st.markdown(f'<img src="{foto}" style="display:block;margin:auto;width:100%;max-width:760px;aspect-ratio:4/3;object-fit:cover;object-position:50% 58%;border-radius:28px;border:4px solid #2563eb">',
+        st.markdown(f'<img src="{foto}" style="display:block;margin:auto;width:100%;max-width:700px;aspect-ratio:4/3;object-fit:cover;object-position:50% 58%;border-radius:28px;border:4px solid #2563eb">',
                     unsafe_allow_html=True)
     else:
         st.info("Group photo coming soon (poto4)")
